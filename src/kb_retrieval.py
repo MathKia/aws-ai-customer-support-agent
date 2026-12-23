@@ -4,9 +4,12 @@ from botocore.exceptions import BotoCoreError, ClientError
 from strands import tool
 
 # CONSTANTS
-AWS_PROFILE = "iamadmin-general"
-AWS_REGION = "us-east-1"
-KB_ID = "BPAEOQJGA2"
+# Import externally configured AWS and model settings.
+from src.config import (
+    AWS_PROFILE,
+    AWS_REGION,
+    KNOWLEDGE_BASE_ID,
+)
 
 # connect to AWS via boto
 session = boto3.Session(
@@ -19,6 +22,14 @@ client = session.client("bedrock-agent-runtime")
 
 # retrieve knowledge tool function to query KB
 def retrieve_knowledge(query: str) -> dict:
+    # Return a meaningful error when the Knowledge Base is not configured.
+    if not KNOWLEDGE_BASE_ID:
+        return {
+            "status": "error",
+            "results": [],
+            "message": "KNOWLEDGE_BASE_ID is not configured.",
+        }
+
     if not query.strip():
         return {
             "status": "no_results",
@@ -28,7 +39,7 @@ def retrieve_knowledge(query: str) -> dict:
 
     try:
         response = client.retrieve(
-            knowledgeBaseId=KB_ID,
+            knowledgeBaseId=KNOWLEDGE_BASE_ID,
             retrievalQuery={"text": query},
             retrievalConfiguration={
                 "vectorSearchConfiguration": {
@@ -70,14 +81,20 @@ def search_support_knowledge(query: str) -> dict:
         query: A specific customer-support question or search query.
     """ 
     print(f"\n[TOOL] search_support_knowledge called: {query}")
-    return retrieve_knowledge(query)
+    result = retrieve_knowledge(query)
 
     print(
         f"[TOOL] Status: {result['status']} | "
         f"Passages: {len(result['results'])}"
     )
 
+    for index, passage in enumerate(result["results"], start=1):
+        print(
+            f"[KB SOURCE {index}] "
+            f"Score: {passage['score']} | "
+            f"Location: {passage['location']}"
+        )
 
-if __name__ == "__main__":
-    result = retrieve_knowledge("   ")
-    print(result)
+    # return the result
+    return result
+

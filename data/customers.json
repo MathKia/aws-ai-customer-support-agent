@@ -1,0 +1,22 @@
+[
+  {
+    "customer_ref": "CUST-001",
+    "display_name": "Alex Mokoena",
+    "product_type": "Fibre"
+  },
+  {
+    "customer_ref": "CUST-002",
+    "display_name": "Sam Naidoo",
+    "product_type": "Fibre"
+  },
+  {
+    "customer_ref": "CUST-003",
+    "display_name": "Jordan Dlamini",
+    "product_type": "ADSL"
+  },
+  {
+    "customer_ref": "CUST-004",
+    "display_name": "Taylor Jacobs",
+    "product_type": "Fibre"
+  }
+]

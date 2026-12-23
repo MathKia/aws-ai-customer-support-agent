@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+.env
+.env.*
+!.env.example
+
+#local test
+test_b4_lock.py
+
+data/tickets.json
+*.jsonl
+
+# Local confirmation authorization data
+data/confirmations.json
+data/b4_test_token.txt
+data/sample_tickets.json
+
+# Local confirmations file lock
+data/confirmations.json.lock
+
+#local test scripts
+src/agent_write_test.py
+src/c1_conversation_test.py
+src/c2_behaviour_test.py
+src/mcp_client_test.py
